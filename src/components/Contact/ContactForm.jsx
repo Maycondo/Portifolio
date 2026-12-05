@@ -44,8 +44,8 @@ const ContactFomr = ({ language = "PT" }) => {
       id: 4,
       icon: FaInstagram,
       title: "INSTAGRAM",
-      href: "https://www.instagram.com/maycon_d2003/",
-      description: "@maycon_d2003",
+      href: "https://www.instagram.com/maycon.dev.2003/",
+      description: "@maycon.dev.2003",
     },
     {
       id: 5,
