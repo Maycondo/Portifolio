@@ -71,7 +71,7 @@ const ContactFomr = ({ language = "PT" }) => {
             <h1>{isPT ? <>Vamos conversar.</> : <>Let's talk.</>}</h1>
           </div>
           <a className="contact-email" href="mailto:maycondoulasniculau@gmail.com">
-            maycondoulasniculau@gmail.com<FiExternalLink />
+            maycondouglasniculau@gmail.com<FiExternalLink />
           </a>
         </div>
 
