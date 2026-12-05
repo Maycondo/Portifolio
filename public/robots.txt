@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maycondeveloper.com.br/sitemap.xml
