@@ -108,11 +108,7 @@ export default function Home() {
     <>
       <header className="App-header" id={sectionIds[0]} >
         <section className="Top-bar-icons">
-          <h1 id="Portfólio-name">Portfólio</h1>
-          <p className="portfolio-description">
-            Maycon Douglas | Desenvolvedor Web em Maceió e Alagoas.
-            Criação de sites profissionais e aplicações web modernas.
-          </p>
+          <h1 id="Portfólio-name">Portfólio Maycon Douglas | Desenvolvedor Web em Maceió e Alagoas</h1>
           <div className="Container-Buttons">
             <ThemeToggle theme={theme} onThemeChange={handleThemeChange} />
             <div className="lingua">
