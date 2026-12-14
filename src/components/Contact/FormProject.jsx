@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import { useState, useEffect } from "react";
-import emailjs from "@emailjs/browser";
+
 import { FiSend } from "react-icons/fi";
 import MessageSent from "../MessageSent/Notification"; // ajuste o caminho conforme sua estrutura
 
@@ -41,12 +41,14 @@ const FormProject = ({ isPT = true }) => {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const selectedProject = projectTypes.find((type) => type.pt === projectType);
+    const selectedProject = projectTypes.find(
+      (type) => type.pt === projectType
+    );
 
     const templateParams = {
-      from_name: formData.get("name"),
-      reply_to: formData.get("email"),
-      project_type: isPT
+      name: formData.get("name"),
+      email: formData.get("email"),
+      projectType: isPT
         ? selectedProject?.pt ?? projectType
         : selectedProject?.en ?? projectType,
       budget: formData.get("budget"),
@@ -55,12 +57,19 @@ const FormProject = ({ isPT = true }) => {
     };
 
     try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        templateParams,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(templateParams),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Erro ao enviar mensagem.");
+      }
 
       setNotification({
         show: true,
@@ -72,6 +81,7 @@ const FormProject = ({ isPT = true }) => {
 
       form.reset();
       setProjectType("Site");
+
     } catch (error) {
       console.error("Erro ao enviar formulário:", error);
 
@@ -82,6 +92,7 @@ const FormProject = ({ isPT = true }) => {
           ? "Não foi possível enviar sua mensagem. Tente novamente."
           : "Unable to send your message. Please try again.",
       });
+
     } finally {
       setIsSending(false);
     }
@@ -128,23 +139,11 @@ const FormProject = ({ isPT = true }) => {
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="contact-name">{isPT ? "NOME" : "NAME"}</label>
-            <input
-              type="text"
-              id="contact-name"
-              name="name"
-              placeholder={isPT ? "Seu nome" : "Your name"}
-              required
-            />
+            <input type="text" id="contact-name" name="name" placeholder={isPT ? "Seu nome" : "Your name"} required />
           </div>
           <div className="form-group">
             <label htmlFor="contact-email">E-MAIL</label>
-            <input
-              type="email"
-              id="contact-email"
-              name="email"
-              placeholder="voce@email.com"
-              required
-            />
+            <input type="email" id="contact-email" name="email" placeholder="voce@email.com" required />
           </div>
         </div>
 
@@ -190,12 +189,7 @@ const FormProject = ({ isPT = true }) => {
         {/* MENSAGEM */}
         <div className="form-group message-group">
           <label htmlFor="contact-message">{isPT ? "MENSAGEM" : "MESSAGE"}</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            placeholder={isPT ? "Descreva sua ideia..." : "Describe your idea..."}
-            required
-          />
+          <textarea id="contact-message" name="message" placeholder={isPT ? "Descreva sua ideia..." : "Describe your idea..."} required />
         </div>
 
         {/* BOTÃO */}
