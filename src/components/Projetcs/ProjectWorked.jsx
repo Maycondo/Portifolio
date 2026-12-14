@@ -71,7 +71,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description:"Projeto de desenvolvimento de um site institucional para o escritório de advocacia Isabela Cavalcanti, unindo sofisticação, funcionalidade e identidade visual. Desenvolvido com Next.js e TypeScript, o site conta com layout moderno e responsivo, navegação intuitiva, animações suaves, formulário de contato e mapa interativo, garantindo uma experiência digital elegante, acessível e profissional.",
           icon: FaBalanceScale,
           color: "aged-gold",
-          link: "https://advocacia-website-2.vercel.app/",
+          link: "https://advocacia-isabela-cavalcanti.vercel.app/",
           technologies: ["Next.js", "TypeScript", "Framer Motion", "CSS"],
         },
 
@@ -158,7 +158,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           id: 2,
           category: "Web",
           year: "2025",
-          name: "Ana Beatriz Law",
+          name: "Ana Beatriz",
           description: "Institutional website developed for the Ana Beatriz law firm, featuring a modern, elegant, and fully responsive editorial-style design. Built using Next.js and TypeScript, the project offers intuitive navigation, fluid animations, a contact form, and an interactive map showing the firm’s location—delivering an accessible and professional experience across various devices.",
           icon: FaBalanceScale,
           color: "dark-blue",
@@ -174,7 +174,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description: "Development project for an institutional website for the law firm Isabela Cavalcanti, combining sophistication, functionality, and visual identity. Built using Next.js and TypeScript, the site features a modern, responsive layout, intuitive navigation, smooth animations, a contact form, and an interactive map—ensuring an elegant, accessible, and professional digital experience.",
           icon: FaBalanceScale,
           color: "aged-gold",
-          link: "https://advocacia-website-2.vercel.app/",
+          link: "https://advocacia-isabela-cavalcanti.vercel.app/",
           technologies: ["Next.js", "TypeScript", "Framer Motion", "CSS"],
         },
 
