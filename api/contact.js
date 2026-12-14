@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 
 import nodemailer from "nodemailer";
 
@@ -18,12 +17,41 @@ export default async function handler(req, res) {
       budget,
       deadline,
       message,
-    } = req.body;
+    } = req.body || {};
 
-    if (!name || !email || !projectType || !budget || !message) {
+    // Validação dos campos
+    if (
+      !name?.trim() ||
+      !email?.trim() ||
+      !projectType?.trim() ||
+      !budget?.trim() ||
+      !message?.trim()
+    ) {
       return res.status(400).json({
         success: false,
         message: "Preencha todos os campos obrigatórios.",
+      });
+    }
+
+    // Verificação das variáveis de ambiente
+    const requiredEnv = [
+      "SMTP_HOST",
+      "SMTP_PORT",
+      "SMTP_USER",
+      "SMTP_PASS",
+      "CONTACT_EMAIL",
+    ];
+
+    const missingEnv = requiredEnv.filter(
+      (key) => !process.env[key]
+    );
+
+    if (missingEnv.length > 0) {
+      console.error("Variáveis ausentes:", missingEnv);
+
+      return res.status(500).json({
+        success: false,
+        message: "Configuração de e-mail incompleta.",
       });
     }
 
@@ -40,17 +68,17 @@ export default async function handler(req, res) {
     await transporter.sendMail({
       from: `"Formulário do Portfólio" <${process.env.SMTP_USER}>`,
       to: process.env.CONTACT_EMAIL,
-      replyTo: email,
+      replyTo: email.trim(),
       subject: `Novo projeto: ${projectType}`,
       text: `
-        Nome: ${name}
-        E-mail: ${email}
-        Tipo de projeto: ${projectType}
-        Orçamento: ${budget}
-        Prazo: ${deadline || "Não informado"}
+      Nome: ${name}
+      E-mail: ${email}
+      Tipo de projeto: ${projectType}
+      Orçamento: ${budget}
+      Prazo: ${deadline || "Não informado"}
 
-        Mensagem:
-        ${message}
+      Mensagem:
+      ${message}
       `,
     });
 

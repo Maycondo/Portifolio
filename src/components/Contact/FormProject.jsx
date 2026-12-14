@@ -65,7 +65,7 @@ const FormProject = ({ isPT = true }) => {
         body: JSON.stringify(templateParams),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(result.message || "Erro ao enviar mensagem.");

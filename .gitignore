@@ -8,6 +8,10 @@ pnpm-debug.log*
 lerna-debug.log*
 .env
 
+.env
+.env.local
+.env.*.local
+
 node_modules
 dist
 dist-ssr
@@ -23,3 +27,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*
