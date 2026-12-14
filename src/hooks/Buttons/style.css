@@ -1,4 +1,3 @@
-
 /* ==========================================
    MODO CLARO
 ========================================== */
@@ -18,9 +17,6 @@
   --pm-line: rgba(36, 35, 35, 0.18);
   --pm-muted: #999999;
 
-  /* Botão */
-  --pm-button-border: #242323;
-
   /* Idioma */
   --pm-language-bg: transparent;
   --pm-language-text: #242323;
@@ -31,6 +27,7 @@
   --pm-gutter: clamp(24px, 5.5vw, 100px);
   --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pm-slide: cubic-bezier(0.77, 0, 0.175, 1);
+  --pm-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ==========================================
@@ -52,9 +49,6 @@
   --pm-line: rgba(238, 238, 238, 0.18);
   --pm-muted: #999999;
 
-  /* Botão */
-  --pm-button-border: #eeeeee;
-
   /* Idioma */
   --pm-language-bg: transparent;
   --pm-language-text: #eeeeee;
@@ -65,6 +59,7 @@
   --pm-gutter: clamp(24px, 5.5vw, 100px);
   --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pm-slide: cubic-bezier(0.77, 0, 0.175, 1);
+  --pm-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ==========================================
@@ -79,7 +74,8 @@
 }
 
 /* ==========================================
-   BOTÃO HAMBÚRGUER
+   BOTÃO HAMBÚRGUER (barras alinhadas à esquerda)
+   Mesmo centro de antes: 61px da direita, 36px do topo
 ========================================== */
 
 .pm-btn {
@@ -89,86 +85,91 @@
   z-index: 100002;
   width: 52px;
   height: 52px;
-  border: 2px solid var(--pm-button-border);
-  border-radius: 50%;
-  background-color: var(--Backgtound-color-nav-animetion);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   cursor: pointer;
   pointer-events: auto;
-  transition:
-    border-color 0.4s,
-    transform 0.5s var(--pm-ease);
+  transition: transform 0.4s var(--pm-pop);
 }
 
 .pm-btn:focus-visible {
   outline: 3px solid var(--pm-text);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-.pm-open .pm-btn {
-  border-color: var(--pm-text);
-  transform: rotate(180deg);
+/* Efeito de "apertar" o botão */
+.pm-btn:active {
+  transform: scale(0.9);
 }
 
-/* ==========================================
-   LINHAS DO BOTÃO
-========================================== */
-
+/* A largura de cada barra vem da variável --w */
 .pm-line {
+  --w: 32px;
   position: absolute;
-  left: 50%;
-  height: 3px;
+  left: 10px;
+  width: var(--w);
+  height: 4px;
   border-radius: 2px;
   background: var(--pm-ink);
   transition:
-    top 0.4s var(--pm-ease),
-    width 0.4s var(--pm-ease),
-    margin-left 0.4s var(--pm-ease),
-    transform 0.5s var(--pm-ease) 0.15s,
-    opacity 0.25s;
+    top 0.45s var(--pm-ease),
+    width 0.45s var(--pm-ease),
+    transform 0.6s var(--pm-pop),
+    opacity 0.25s,
+    background 0.3s;
 }
 
 .pm-line:nth-child(1) {
-  top: 16px;
-  width: 10px;
-  margin-left: -5px;
+  top: 14px;
+  --w: 32px;
 }
 
 .pm-line:nth-child(2) {
-  top: 23px;
-  width: 20px;
-  margin-left: -10px;
+  top: 24px;
+  --w: 20px;
 }
 
 .pm-line:nth-child(3) {
-  top: 30px;
-  width: 30px;
-  margin-left: -15px;
+  top: 34px;
+  --w: 26px;
 }
 
-/* Transformação em X */
+/* Hover: as barras crescem em sequência */
+@media (hover: hover) {
+  .pm-root:not(.pm-open) .pm-btn:hover .pm-line:nth-child(2) {
+    --w: 32px;
+  }
 
+  .pm-root:not(.pm-open) .pm-btn:hover .pm-line:nth-child(3) {
+    --w: 32px;
+    transition-delay: 0.06s;
+  }
+}
+
+/* Aberto: vira X, uma barra de cada vez */
 .pm-open .pm-line {
   background: var(--pm-text);
 }
 
 .pm-open .pm-line:nth-child(1) {
-  top: 23px;
-  width: 26px;
-  margin-left: -13px;
+  top: 24px;
+  --w: 32px;
   transform: rotate(45deg);
+  transition-delay: 0.1s;
 }
 
 .pm-open .pm-line:nth-child(2) {
-  width: 0;
-  margin-left: 0;
+  --w: 0px;
   opacity: 0;
 }
 
 .pm-open .pm-line:nth-child(3) {
-  top: 23px;
-  width: 26px;
-  margin-left: -13px;
+  top: 24px;
+  --w: 32px;
   transform: rotate(-45deg);
+  transition-delay: 0.2s;
 }
 
 /* ==========================================
@@ -228,16 +229,18 @@
 }
 
 /* ==========================================
-   ITENS
+   ITENS (<li>) - animados pelo Framer Motion
 ========================================== */
 
 .pm-item {
+  position: relative;
   width: 100%;
+  overflow: hidden;
   border-bottom: 1px solid var(--pm-line);
 }
 
 /* ==========================================
-   LINKS
+   LINKS (<a>) - animados pelo Framer Motion
 ========================================== */
 
 .pm-link {
@@ -254,42 +257,75 @@
   transition: color 0.3s ease;
 }
 
+/* Fundo que varre o item (scaleX controlado pelo Framer Motion) */
+.pm-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pm-line);
+  opacity: 0.5;
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.3s ease, opacity 0.2s ease;
+}
+
+/* Linha que se desenha embaixo do item */
+.pm-draw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--pm-text);
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* Numeração */
 
 .pm-number {
+  position: relative;
+  z-index: 1;
   font-size: 0.98rem;
   font-weight: 500;
   color: var(--pm-muted);
+  transition: color 0.3s ease;
 }
 
 /* Texto */
 
 .pm-label {
+  position: relative;
+  z-index: 1;
+  display: block;
   font-size: clamp(2rem, 7vw, 10rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -1.5px;
   color: inherit;
-  transition:
-    transform 0.35s var(--pm-ease),
-    color 0.3s ease;
 }
 
 /* Ícones */
 
+.pm-icon-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-self: end;
+}
+
 .pm-icon {
   width: 20px;
   height: 20px;
-  justify-self: end;
   color: var(--pm-muted);
   stroke-width: 2;
-  transition:
-    color 0.3s ease,
-    transform 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 /* ==========================================
-   HOVER
+   CORES NO HOVER E NO FOCO DO TECLADO
+   (o movimento vem do Framer Motion)
 ========================================== */
 
 .pm-link:hover,
@@ -298,13 +334,32 @@
   outline: none;
 }
 
-.pm-link:hover .pm-label {
-  transform: translateX(5px);
+.pm-link:hover .pm-number,
+.pm-link:focus-visible .pm-number,
+.pm-link:hover .pm-icon,
+.pm-link:focus-visible .pm-icon {
+  color: var(--pm-text);
 }
 
-.pm-link:hover .pm-icon {
-  color: var(--pm-text);
-  transform: translateX(-2px);
+/* Foco do teclado: mostra o fundo e a linha */
+.pm-link:focus-visible .pm-fill,
+.pm-link:focus-visible .pm-draw {
+  transform: scaleX(1) !important;
+}
+
+/* ==========================================
+   CLIQUE: o item se preenche e inverte as cores
+========================================== */
+
+.pm-clicked .pm-fill {
+  background: var(--pm-text);
+  opacity: 1;
+}
+
+.pm-clicked .pm-link,
+.pm-clicked .pm-number,
+.pm-clicked .pm-icon {
+  color: var(--pm-night);
 }
 
 /* ==========================================
@@ -434,21 +489,25 @@
     height: 46px;
   }
 
+  .pm-line {
+    left: 7px;
+  }
+
   .pm-line:nth-child(1) {
     top: 13px;
   }
 
   .pm-line:nth-child(2) {
-    top: 20px;
+    top: 21px;
   }
 
   .pm-line:nth-child(3) {
-    top: 27px;
+    top: 29px;
   }
 
   .pm-open .pm-line:nth-child(1),
   .pm-open .pm-line:nth-child(3) {
-    top: 20px;
+    top: 21px;
   }
 
   .Nav_animetion {
@@ -495,8 +554,9 @@
 
   .pm-btn,
   .pm-line,
+  .pm-fill,
   .pm-link,
-  .pm-label,
+  .pm-number,
   .pm-icon,
   .lingua__button {
     transition-duration: 0.01s !important;

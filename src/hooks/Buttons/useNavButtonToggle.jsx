@@ -1,5 +1,4 @@
-
-
+/* eslint-disable no-undef */
 /* eslint-disable react/prop-types */
 
 import { useState, useEffect, useRef } from "react";
@@ -17,6 +16,8 @@ import ThemeToggle from "../Buttons/useThemeToggle";
 import "./style.css";
 
 const EASE = [0.25, 0.8, 0.25, 1];
+const EASE_OUT = [0.22, 1, 0.36, 1];
+const EASE_SLIDE = [0.77, 0, 0.175, 1];
 
 const SECTION_IDS = {
   PT: ["inicio", "sobre", "projetos", "contatos"],
@@ -30,12 +31,70 @@ const NAV_ICONS = [
   FiMail,
 ];
 
+/* ==========================================
+   VARIANTS (estados: rest, hover, tap, clicked)
+   O <a> controla o estado e repassa para os filhos
+========================================== */
+
+// <li>: entrada do item
+const liVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0 },
+};
+
+// <a>: leve "aperto" ao clicar
+const linkVariants = {
+  rest: { scale: 1 },
+  hover: { scale: 1 },
+  tap: { scale: 0.985 },
+  clicked: { scale: 1 },
+};
+
+// Fundo que varre o item da esquerda para a direita
+const fillVariants = {
+  rest: { scaleX: 0 },
+  hover: { scaleX: 1 },
+  tap: { scaleX: 1 },
+  clicked: { scaleX: 1 },
+};
+
+// Linha que se desenha embaixo do item
+const drawVariants = {
+  rest: { scaleX: 0 },
+  hover: { scaleX: 1 },
+  tap: { scaleX: 1 },
+  clicked: { scaleX: 1 },
+};
+
+const numberVariants = {
+  rest: { x: 0 },
+  hover: { x: 4 },
+  tap: { x: 4 },
+  clicked: { x: 4 },
+};
+
+const labelVariants = {
+  rest: { x: 0, letterSpacing: "-1.5px", scale: 1 },
+  hover: { x: 18, letterSpacing: "-0.5px", scale: 1 },
+  tap: { x: 10, letterSpacing: "-0.5px", scale: 0.98 },
+  clicked: { x: 24, letterSpacing: "0px", scale: 1 },
+};
+
+const iconVariants = {
+  rest: { x: 0, scale: 1, rotate: 0 },
+  hover: { x: -6, scale: 1.25, rotate: -8 },
+  tap: { x: -6, scale: 1.1, rotate: -8 },
+  clicked: { x: 8, scale: 1.3, rotate: 0 },
+};
+
 export default function PyramidMenu({ language, navtexts = [], CorStyle = () => ({}), handleLanguageChange = () => {},
  handleThemeChange = () => {}, }) {
 
 
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [clicked, setClicked] = useState(null);
+  const closeTimer = useRef(null);
 
   const btn = useRef(null);
   const firstLink = useRef(null);
@@ -54,10 +113,23 @@ export default function PyramidMenu({ language, navtexts = [], CorStyle = () => 
 
   const close = () => setOpen(false);
 
+  // Toca a animação do item clicado e fecha o menu logo depois
+  const handleItemClick = (id) => {
+    setClicked(id);
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(close, reduce ? 0 : 420);
+  };
+
   // Verifica se o componente está montado
   useEffect(() => {
     setMounted(true);
+    return () => clearTimeout(closeTimer.current);
   }, []);
+
+  // Limpa o item clicado quando o menu fecha
+  useEffect(() => {
+    if (!open) setClicked(null);
+  }, [open]);
 
   // Controle do teclado e scroll
   useEffect(() => {
@@ -88,6 +160,13 @@ export default function PyramidMenu({ language, navtexts = [], CorStyle = () => 
   // Duração das animações
   const duration = reduce ? 0 : 0.5;
 
+  // Transições prontas (com movimento reduzido, tudo instantâneo)
+  const smooth = (time) => (reduce ? { duration: 0 } : { duration: time, ease: EASE_OUT });
+  const slide = (time) => (reduce ? { duration: 0 } : { duration: time, ease: EASE_SLIDE });
+  const spring = reduce
+    ? { duration: 0 }
+    : { type: "spring", stiffness: 380, damping: 16 };
+
   // Animação original do painel
   const panel = {
     hidden: {
@@ -107,23 +186,6 @@ export default function PyramidMenu({ language, navtexts = [], CorStyle = () => 
 
     exit: {
       x: "-100%",
-      transition: {
-        duration,
-        ease: EASE,
-      },
-    },
-  };
-
-  // Animação original dos elementos
-  const rise = {
-    hidden: {
-      opacity: 0,
-      y: reduce ? 0 : 40,
-    },
-
-    show: {
-      opacity: 1,
-      y: 0,
       transition: {
         duration,
         ease: EASE,
@@ -158,20 +220,50 @@ export default function PyramidMenu({ language, navtexts = [], CorStyle = () => 
 
                   {items.map((item, i) => {
                     const Icon = NAV_ICONS[i];
+                    const isClicked = clicked === item.id;
 
                     return (
-                      <motion.li className="pm-item" key={item.id} variants={rise} >
-                        <a ref={i === 0 ? firstLink : null} className="pm-link" href={`#${item.id}`} onClick={close} >
-                          <span className="pm-number">
+                      <motion.li
+                        className={`pm-item ${isClicked ? "pm-clicked" : ""}`}
+                        key={item.id}
+                        variants={liVariants}
+                        initial="hidden"
+                        animate="show"
+                        transition={{
+                          duration,
+                          ease: EASE,
+                          delay: reduce ? 0 : 0.35 + i * 0.08,
+                        }}
+                      >
+                        <motion.a
+                          ref={i === 0 ? firstLink : null}
+                          className="pm-link"
+                          href={`#${item.id}`}
+                          onClick={() => handleItemClick(item.id)}
+                          variants={linkVariants}
+                          initial="rest"
+                          animate={isClicked ? "clicked" : "rest"}
+                          whileHover="hover"
+                          whileTap="tap"
+                          transition={smooth(0.35)}
+                        >
+                          <motion.span className="pm-fill" variants={fillVariants} transition={slide(0.55)} />
+                          <motion.span className="pm-draw" variants={drawVariants} transition={slide(0.6)} />
+
+                          <motion.span className="pm-number" variants={numberVariants} transition={smooth(0.4)}>
                             0{i + 1}
-                          </span>
-                          <span className="pm-label">
+                          </motion.span>
+
+                          <motion.span className="pm-label" variants={labelVariants} transition={smooth(0.5)} style={{ originX: 0 }}>
                             {item.label}
-                          </span>
+                          </motion.span>
+
                           {Icon && (
-                            <Icon className="pm-icon" />
+                            <motion.span className="pm-icon-wrap" variants={iconVariants} transition={spring}>
+                              <Icon className="pm-icon" />
+                            </motion.span>
                           )}
-                        </a>
+                        </motion.a>
                       </motion.li>
                     );
                   })}
@@ -183,7 +275,13 @@ export default function PyramidMenu({ language, navtexts = [], CorStyle = () => 
               </nav>
 
               {/* TEMA E IDIOMA */}
-              <motion.div className="pm-tools" variants={rise} >
+              <motion.div
+                className="pm-tools"
+                variants={liVariants}
+                initial="hidden"
+                animate="show"
+                transition={{ duration, ease: EASE, delay: reduce ? 0 : 0.35 + items.length * 0.08 }}
+              >
                 <ThemeToggle theme={undefined} onThemeChange={handleThemeChange} />
                 <div className="lingua">
                   {["PT", "EN"].map((code) => (

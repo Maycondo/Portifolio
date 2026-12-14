@@ -11,7 +11,7 @@ import ScrollReveal from "../../hooks/ScrollReveal/ScrollReveal";
     FiExternalLink,       
     FiLink,
   } from "react-icons/fi";
-
+import { LuDumbbell } from "react-icons/lu"
 import { RiRobot2Line } from "react-icons/ri";
 import { FaBalanceScale } from "react-icons/fa";
 import { AiOutlineMedium } from "react-icons/ai";
@@ -47,14 +47,14 @@ const ProjectWorked = ({ language = "PT" }) => {
           icon: AiOutlineMedium,
           color: "black",
           link: "https://portifolio-maycon-desenvolvedor-software.vercel.app/",
-          technologies: ["React", "HTML", "CSS", "JavaScript", "Framer Motion", "React icons"],
+          technologies: ["React", "HTML", "CSS", "JavaScript", "Framer Motion", "NodeJs" , "Nodemailer", "React icons"],
         },
 
 
         {
           id: 2,
           category: "Web",
-          year: "2025",
+          year: "2026",
           name: "Advocacia Ana Beatriz",
           description:"Site institucional desenvolvido para o escritório de advocacia Ana Beatriz, com design editorial moderno, elegante e totalmente responsivo. Construído com Next.js e TypeScript, o projeto oferece navegação intuitiva, animações fluidas, formulário de contato e mapa interativo com a localização do escritório, proporcionando uma experiência acessível e profissional em diferentes dispositivos.",
           icon: FaBalanceScale,
@@ -66,7 +66,7 @@ const ProjectWorked = ({ language = "PT" }) => {
         {
           id: 3,
           category: "Web",
-          year: "2025",
+          year: "2026",
           name: "Isabela Cavalcanti",
           description:"Projeto de desenvolvimento de um site institucional para o escritório de advocacia Isabela Cavalcanti, unindo sofisticação, funcionalidade e identidade visual. Desenvolvido com Next.js e TypeScript, o site conta com layout moderno e responsivo, navegação intuitiva, animações suaves, formulário de contato e mapa interativo, garantindo uma experiência digital elegante, acessível e profissional.",
           icon: FaBalanceScale,
@@ -78,6 +78,18 @@ const ProjectWorked = ({ language = "PT" }) => {
         {
           id: 4,
           category: "Web",
+          year: "2026",
+          name: "ForjaGym",
+          description: "Site institucional moderno e responsivo desenvolvido para uma academia local, focado em transmitir credibilidade e fortalecer a identidade visual da marca. Construído com Next.js e TypeScript, oferece navegação intuitiva, animações fluidas e formulário de contato funcional.",
+          icon: LuDumbbell, 
+          color: "green",
+          link: "https://forjagym-swart.vercel.app/",
+          technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
+        },
+
+        {
+          id: 5,
+          category: "Web",
           year: "2023",
           name: "My-Books",
           description: "My-Books é um site onde vou cadastrar todos os livros que estou lendo. Em cada cadastro, haverá uma breve descrição do livro e algumas opiniões pessoais sobre aspectos abordados na leitura. Também haverá uma seção de favoritos, onde serão exibidos todos os livros que marquei como favoritos.",
@@ -88,7 +100,7 @@ const ProjectWorked = ({ language = "PT" }) => {
         },
 
         {
-          id: 5,
+          id: 6,
           category: "API",
           year: "2023",
           name: "Book API",
@@ -100,7 +112,7 @@ const ProjectWorked = ({ language = "PT" }) => {
         },
 
         {
-          id: 6,
+          id: 7,
           category: "Bots",
           name: "Discord-Bot",
           year: "2023",
@@ -181,6 +193,18 @@ const ProjectWorked = ({ language = "PT" }) => {
         {
           id: 4,
           category: "Web",
+          year: "2026",
+          name: "ForjaGym",
+          description: "A modern and responsive institutional website developed for a local gym, focused on conveying credibility and strengthening the brand's visual identity. Built with Next.js and TypeScript, it features intuitive navigation, smooth animations, and a functional contact form.",
+          icon: LuDumbbell,
+          color: "green",
+          link: "https://forjagym-swart.vercel.app/",
+          technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
+        },
+
+        {
+          id: 5,
+          category: "Web",
           year: "2023",
           name: "My-Books",
           description: "My-Books is a website where I will list all the books I am currently reading. Each entry will include a brief description of the book and some personal thoughts on aspects covered in the text. There will also be a favorites section, which will display all the books I have marked as favorites.",
@@ -191,7 +215,7 @@ const ProjectWorked = ({ language = "PT" }) => {
         },
 
         {
-          id: 5,
+          id: 6,
           category: "API",
           name: "Book API",
           year: "2023",
@@ -203,7 +227,7 @@ const ProjectWorked = ({ language = "PT" }) => {
         },
 
         {
-          id: 6,
+          id: 7,
           category: "Bots",
           name: "Discord-Bot",
           year: "2023",
