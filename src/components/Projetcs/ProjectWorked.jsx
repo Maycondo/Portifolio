@@ -83,7 +83,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description: "Site institucional moderno e responsivo desenvolvido para uma academia local, focado em transmitir credibilidade e fortalecer a identidade visual da marca. Construído com Next.js e TypeScript, oferece navegação intuitiva, animações fluidas e formulário de contato funcional.",
           icon: LuDumbbell, 
           color: "green",
-          link: "https://forjagym-swart.vercel.app/",
+          link: "https://forjagym-ebon.vercel.app/",
           technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
@@ -198,7 +198,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description: "A modern and responsive institutional website developed for a local gym, focused on conveying credibility and strengthening the brand's visual identity. Built with Next.js and TypeScript, it features intuitive navigation, smooth animations, and a functional contact form.",
           icon: LuDumbbell,
           color: "green",
-          link: "https://forjagym-swart.vercel.app/",
+          link: "https://forjagym-ebon.vercel.app/",
           technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
