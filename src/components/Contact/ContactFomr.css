@@ -342,6 +342,48 @@
   transition: border-color 0.3s ease;
 }
 
+
+.privacy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  width: fit-content;
+  margin-top: 14px;
+
+  color: #777;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15px;
+
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.privacy-arrow {
+  display: inline-block;
+  font-size: 12px;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.privacy-link:hover {
+  color: #242323;
+}
+
+.privacy-link:hover .privacy-arrow {
+  transform: translate(2px, -2px);
+  color: #242323;
+}
+
+.privacy-link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+
 /* ================================
    SUBMIT BUTTON
 ================================ */

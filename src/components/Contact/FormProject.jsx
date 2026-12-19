@@ -1,6 +1,7 @@
+
 import PropTypes from "prop-types";
 import { useState, useEffect } from "react";
-
+import { Link } from "react-router-dom";
 import { FiSend } from "react-icons/fi";
 import MessageSent from "../MessageSent/Notification"; // ajuste o caminho conforme sua estrutura
 
@@ -190,6 +191,9 @@ const FormProject = ({ isPT = true }) => {
         <div className="form-group message-group">
           <label htmlFor="contact-message">{isPT ? "MENSAGEM" : "MESSAGE"}</label>
           <textarea id="contact-message" name="message" placeholder={isPT ? "Descreva sua ideia..." : "Describe your idea..."} required />
+            <Link to="/politica-de-privacidade" className="privacy-link" target="_blank" rel="noopener noreferrer">
+              Política de Privacidade ↗
+            </Link>
         </div>
 
         {/* BOTÃO */}

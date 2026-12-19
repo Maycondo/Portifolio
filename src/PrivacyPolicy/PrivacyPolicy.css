@@ -1,0 +1,270 @@
+
+/* ========================================
+   PRIVACY POLICY
+======================================== */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 100px 8.5% 120px;
+  background-color: #f3f2f2;
+  color: #242323;
+  /* Grid de fundo */
+  background-image:
+    linear-gradient(rgba(36, 35, 35, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 35, 35, 0.09) 1px, transparent 1px);
+
+  background-size: 50px 50px;
+  background-position: center center;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1135px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   VOLTAR
+======================================== */
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 55px;
+
+  color: #242323;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  border-bottom: 1px solid #242323;
+  padding-bottom: 6px;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.voltar:hover {
+  opacity: 0.6;
+  transform: translateX(-4px);
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.titulo {
+  max-width: 750px;
+  margin: 0 0 15px;
+
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -4px;
+
+  color: #242323;
+}
+
+.atualizacao {
+  margin-bottom: 35px;
+
+  color: #777;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 850px;
+  margin-bottom: 55px;
+
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* ========================================
+   SEÇÕES
+======================================== */
+
+.secao {
+  margin-bottom: 18px;
+  padding: 30px 35px;
+
+  background: #fff;
+  border: 1px solid rgba(36, 35, 35, 0.09);
+  border-radius: 14px;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.secao:hover {
+  border-color: rgba(36, 35, 35, 0.2);
+}
+
+.secao h2 {
+  margin: 0 0 18px;
+
+  color: #242323;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+
+.secao p {
+  margin: 0 0 15px;
+
+  color: #666;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.secao p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   LISTAS
+======================================== */
+
+.secao ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin: 18px 0;
+  padding-left: 20px;
+}
+
+.secao li {
+  padding-left: 4px;
+
+  color: #666;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.secao li::marker {
+  color: #242323;
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+.secao a {
+  color: #242323;
+  font-weight: 600;
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(36, 35, 35, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+.secao a:hover {
+  opacity: 0.55;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+  .page {
+    padding: 80px 6% 100px;
+  }
+
+  .titulo {
+    font-size: clamp(46px, 7vw, 65px);
+  }
+
+  .secao {
+    padding: 28px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 65px 5% 70px;
+    background-size: 35px 35px;
+  }
+
+  .voltar {
+    margin-bottom: 40px;
+    font-size: 12px;
+  }
+
+  .titulo {
+    margin-bottom: 15px;
+    font-size: clamp(42px, 12vw, 56px);
+    letter-spacing: -2.5px;
+    line-height: 1;
+  }
+
+  .atualizacao {
+    margin-bottom: 25px;
+    font-size: 10px;
+  }
+
+  .intro {
+    margin-bottom: 35px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .secao {
+    margin-bottom: 13px;
+    padding: 23px 20px;
+    border-radius: 11px;
+  }
+
+  .secao h2 {
+    margin-bottom: 14px;
+    font-size: 17px;
+  }
+
+  .secao p,
+  .secao li {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .secao ul {
+    gap: 8px;
+    padding-left: 18px;
+  }
+}
+
+/* ========================================
+   TELAS MUITO PEQUENAS
+======================================== */
+
+@media (max-width: 360px) {
+  .page {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .titulo {
+    font-size: 40px;
+  }
+
+  .secao {
+    padding: 20px 16px;
+  }
+}
+  

@@ -34,7 +34,9 @@ const SECTION_IDS = {
 
 export default function Home() {
   const { texts, navtexts, setLinguagem } = LanguageSwitch();
-  const [selectedLanguage, setSelectedLanguage] = useState('PT');
+  const [selectedLanguage, setSelectedLanguage] = useState(() => {
+  return localStorage.getItem('language') === 'EN' ? 'EN' : 'PT';
+});
 
   const [theme, setTheme] = useState(() => {
       if (typeof window === 'undefined') {
@@ -71,6 +73,8 @@ export default function Home() {
       String(language).trim().toUpperCase() === 'EN'
         ? 'EN'
         : 'PT';
+
+    localStorage.setItem('language', normalizedLanguage);
 
     setLinguagem(normalizedLanguage);
     setSelectedLanguage(normalizedLanguage);
