@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from "react";
-// @ts-ignore: A configuração do ambiente fornece o suporte ao import de arquivos CSS.
-import "./PrivacyPolicy.css"
+import "./PrivacyPolicy.css";
 
 const DADOS = {
   nome: "Maycon Douglas Niculau dos Santos",
@@ -223,12 +222,12 @@ const TRADUCOES = {
 };
 
 export default function PoliticaDePrivacidadePage() {
-  const [language, setLanguage] = useState<"PT" | "EN">(() => {
+  const [language, setLanguage] = useState(() => {
     return localStorage.getItem("language") === "EN" ? "EN" : "PT";
   });
 
   const [getyear, setGetyear] = useState(0);
-  
+
   useEffect(() => {
     setGetyear(new Date().getFullYear());
   }, []);
@@ -259,7 +258,11 @@ export default function PoliticaDePrivacidadePage() {
   return (
     <main className="page">
       <article className="container">
-        <a href={`/#${language === "PT" ? "contatos" : "contacts"}`} className="voltar" >
+
+        <a
+          href={`/#${language === "PT" ? "contatos" : "contacts"}`}
+          className="voltar"
+        >
           <span>←</span> {t.voltar}
         </a>
 
@@ -267,15 +270,24 @@ export default function PoliticaDePrivacidadePage() {
           <span className="identificacao">
             {t.identificacao}
           </span>
+
           <h1 className="titulo">{t.titulo}</h1>
-          <p className="atualizacao">{t.atualizado} {DADOS.atualizadoEm}</p>
+
+          <p className="atualizacao">
+            {t.atualizado} {DADOS.atualizadoEm}
+          </p>
         </header>
+
         <p className="intro">{t.introducao}</p>
+
         <div className="conteudo-politica">
           {t.secoes.map((secao) => (
             <section key={secao.titulo} className="secao">
+
               <h2>{secao.titulo}</h2>
+
               <p>{secao.texto}</p>
+
               {secao.lista && (
                 <ul>
                   {secao.lista.map((item, index) => (
@@ -283,18 +295,28 @@ export default function PoliticaDePrivacidadePage() {
                   ))}
                 </ul>
               )}
+
               {secao.final && <p>{secao.final}</p>}
+
               {secao.email && (
-                <a href={`mailto:${DADOS.email}`} className="email-politica">
+                <a
+                  href={`mailto:${DADOS.email}`}
+                  className="email-politica"
+                >
                   {DADOS.email}
                 </a>
               )}
+
             </section>
           ))}
         </div>
+
         <footer className="rodape-politica">
-          <p> © {getyear} {DADOS.nome}. {` ${t.rodape}`}</p>
+          <p>
+            © {getyear} {DADOS.nome}. {t.rodape}
+          </p>
         </footer>
+
       </article>
     </main>
   );

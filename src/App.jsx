@@ -11,8 +11,7 @@ import {
 
 import LoadingPage from "./components/Loader/index.jsx";
 import Home from "./Home.jsx";
-import PoliticaDePrivacidadePage from "./PrivacyPolicy/page.tsx";
-
+import PoliticaDePrivacidadePage from "./PrivacyPolicy/page.jsx";
 import "./Home.css";
 
 // Página inicial com Loader
