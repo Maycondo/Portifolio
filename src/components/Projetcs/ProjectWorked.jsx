@@ -46,7 +46,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description: "Meu portfólio é um projeto pessoal desenvolvido com o objetivo de exibir minhas habilidades em desenvolvimento de aplicações web. Para garantir um desenvolvimento ágil, com carregamento rápido e builds utilizei Vite. Integração com Bootstrap e tailwaind para criar layouts modernos e responsivos. Aplicação baseada em componentes reutilizáveis",
           icon: AiOutlineMedium,
           color: "black",
-          link: "https://portifolio-maycon-desenvolvedor-software.vercel.app/",
+          link: "https://www.maycondeveloper.com.br/",
           technologies: ["React", "HTML", "CSS", "JavaScript", "Framer Motion", "NodeJs" , "Nodemailer", "React icons"],
         },
 
@@ -60,7 +60,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           icon: FaBalanceScale,
           color: "dark-blue",
           link: "https://advocacia-website.vercel.app/",
-          technologies: ["Next.js", "TypeScript", "Framer Motion", "CSS"],
+          technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
         {
@@ -72,7 +72,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           icon: FaBalanceScale,
           color: "aged-gold",
           link: "https://advocacia-isabela-cavalcanti.vercel.app/",
-          technologies: ["Next.js", "TypeScript", "Framer Motion", "CSS"],
+          technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
         {
@@ -161,7 +161,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description: "My portfolio is a personal project developed to showcase my skills in web application development. To ensure an agile development process, fast loading times, and efficient builds, I used Vite. I integrated Bootstrap and Tailwind to create modern, responsive layouts, and the application is built using reusable components.",
           icon: AiOutlineMedium,
           color: "black",
-          link: "https://portifolio-maycon-desenvolvedor-software.vercel.app/",
+          link: "https://www.maycondeveloper.com.br/",
           technologies: ["React", "HTML", "CSS", "JavaScript", "Framer Motion", "React icons"],
         },
 
@@ -175,7 +175,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           icon: FaBalanceScale,
           color: "dark-blue",
           link: "https://advocacia-website.vercel.app/",
-          technologies: ["Next.js", "TypeScript", "Framer Motion", "CSS"],
+          technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
         {
@@ -187,7 +187,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           icon: FaBalanceScale,
           color: "aged-gold",
           link: "https://advocacia-isabela-cavalcanti.vercel.app/",
-          technologies: ["Next.js", "TypeScript", "Framer Motion", "CSS"],
+          technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
         {
