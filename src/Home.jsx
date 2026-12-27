@@ -20,7 +20,7 @@ import ButtonLow from './hooks/Low/index.jsx';
 import ThemeToggle from './hooks/Buttons/useThemeToggle.jsx';
 import ButtonToggle from './hooks/Buttons/useNavButtonToggle.jsx';
 import LanguageSwitch from './hooks/useLanguageSwitch.jsx';
-import ImageProfessional from './imagens/ImageProfessional.jpg'
+import ImageProfessional from './imagens/ImageProfessional.png'
 
 import { AiFillFilePdf } from "react-icons/ai";
 import { AiOutlineArrowRight } from "react-icons/ai";

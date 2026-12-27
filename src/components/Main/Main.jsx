@@ -100,7 +100,7 @@ export default function Main({ texts, language }) {
                             <a href="https://github.com/Maycondo" target="_blank" rel="noreferrer" aria-label="GitHub" >
                                 <FaGithub />
                             </a>
-                            <a href="https://www.linkedin.com/in/maycon-douglas-b97786306/" target="_blank" rel="noreferrer" aria-label="LinkedIn" >
+                            <a href="https://www.linkedin.com/in/maycon-douglas2003-dev/" target="_blank" rel="noreferrer" aria-label="LinkedIn" >
                                 <FaLinkedinIn />
                             </a>
                             <a href="mailto:maycondouglasniculau@gmail.com" aria-label="E-mail" >

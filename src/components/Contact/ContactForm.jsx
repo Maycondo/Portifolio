@@ -30,7 +30,7 @@ const ContactFomr = ({ language = "PT" }) => {
       id: 2,
       icon: FaLinkedinIn,
       title: "LINKEDIN",
-      href: "https://www.linkedin.com/in/maycon-douglas-b97786306/",
+      href: "https://www.linkedin.com/in/maycon-douglas2003-dev/",
       description: "/in/maycon-douglas",
     },
     {
