@@ -59,7 +59,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description:"Site institucional desenvolvido para o escritório de advocacia Ana Beatriz, com design editorial moderno, elegante e totalmente responsivo. Construído com Next.js e TypeScript, o projeto oferece navegação intuitiva, animações fluidas, formulário de contato e mapa interativo com a localização do escritório, proporcionando uma experiência acessível e profissional em diferentes dispositivos.",
           icon: FaBalanceScale,
           color: "dark-blue",
-          link: "https://advocacia-website.vercel.app/",
+          link: "https://advocacia-website-ltiq.vercel.app/",
           technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
@@ -174,7 +174,7 @@ const ProjectWorked = ({ language = "PT" }) => {
           description: "Institutional website developed for the Ana Beatriz law firm, featuring a modern, elegant, and fully responsive editorial-style design. Built using Next.js and TypeScript, the project offers intuitive navigation, fluid animations, a contact form, and an interactive map showing the firm’s location—delivering an accessible and professional experience across various devices.",
           icon: FaBalanceScale,
           color: "dark-blue",
-          link: "https://advocacia-website.vercel.app/",
+          link: "https://advocacia-website-ltiq.vercel.app/",
           technologies: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Framer Motion", "Node.js", "Nodemailer", "React Icons"],
         },
 
