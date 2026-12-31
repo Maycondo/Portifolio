@@ -1,44 +1,39 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { createRoot } from "react-dom/client";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import LoadingPage from "./components/Loader/index.jsx";
 import Home from "./Home.jsx";
 import PoliticaDePrivacidadePage from "./PrivacyPolicy/page.jsx";
 import "./Home.css";
 
-// Página inicial com Loader
+// fica fora do componente para o loader não repetir ao voltar para "/"
+let jaCarregou = false;
+
+// Página inicial com tela de carregamento
 function HomePage() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!jaCarregou);
+  const [mostrarHome, setMostrarHome] = useState(jaCarregou);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
+  const finalizar = () => {
+    jaCarregou = true;
+    setLoading(false);
+  };
 
-    return () => clearTimeout(timer);
-  }, []);
-
-  return loading ? (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "#000",
-        zIndex: 9999,
-      }}
-    >
-      <LoadingPage />
-    </div>
-  ) : (
-    <Home />
+  return (
+    <>
+      {/* a Home (e o header) só monta quando o loader começa a sair */}
+      {mostrarHome && <Home />}
+      {loading && (
+        <LoadingPage
+          onSaida={() => setMostrarHome(true)}
+          onFinish={finalizar}
+        />
+      )}
+    </>
   );
 }
 
@@ -56,16 +51,11 @@ function App() {
           />
 
           {/* Rota para páginas inexistentes */}
-          <Route
-            path="*"
-            element={<h1>Página não encontrada</h1>}
-          />
+          <Route path="*" element={<h1>Página não encontrada</h1>} />
         </Routes>
       </BrowserRouter>
     </MotionConfig>
   );
 }
 
-createRoot(document.getElementById("root")).render(
-  <App />
-);
+createRoot(document.getElementById("root")).render(<App />);
